@@ -1,4 +1,4 @@
-# llm-markdown
+# LLM Markdown Output
 
 A small WordPress plugin that gives public posts, pages, and custom post types a clean Markdown version — without making agents scrape your entire theme.
 
@@ -29,9 +29,11 @@ Normal visitors see nothing different. HTML pages stay HTML.
 
 ## Installation
 
-1. Drop the `llm-markdown` folder into `wp-content/plugins/` (or install the zip via **Plugins → Add New**).
+1. Drop the `llm-markdown-output` folder into `wp-content/plugins/` (or install the zip via **Plugins → Add New**).
 2. Activate the plugin.
-3. Tweak anything you need under **Settings → llm-markdown**.
+3. Tweak anything you need under **Settings → LLM Markdown Output**.
+
+The plugin slug is `llm-markdown-output` to avoid conflicting with [LLM Markdown](https://wordpress.org/plugins/llm-markdown/) on WordPress.org (which would otherwise trigger false update notifications).
 
 That is it.
 
@@ -86,7 +88,7 @@ The hint text is customisable in settings if you want your own message.
 
 ## Settings
 
-Under **Settings → llm-markdown** you can control:
+Under **Settings → LLM Markdown Output** you can control:
 
 - Global on/off
 - `Accept: text/markdown` support

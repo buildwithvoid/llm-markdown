@@ -54,48 +54,48 @@ class LLM_Markdown_Output_Settings {
 
 		add_settings_section(
 			'llm_markdown_output_general',
-			__( 'General', 'llm-markdown' ),
+			__( 'General', 'llm-markdown-output' ),
 			array( $this, 'render_general_section' ),
 			self::OPTION_GROUP
 		);
 
-		$this->add_checkbox_field( 'enabled', __( 'Enable Markdown output', 'llm-markdown' ), __( 'Allow public singular content to be served as Markdown.', 'llm-markdown' ) );
-		$this->add_checkbox_field( 'accept_header', __( 'Accept: text/markdown support', 'llm-markdown' ), __( 'Serve Markdown when clients send Accept: text/markdown.', 'llm-markdown' ) );
-		$this->add_checkbox_field( 'alternate_link', __( 'Alternate link in &lt;head&gt;', 'llm-markdown' ), __( 'Add a &lt;link rel="alternate" type="text/markdown"&gt; discovery tag.', 'llm-markdown' ) );
-		$this->add_checkbox_field( 'data_hint', __( 'data-llm-hint attribute', 'llm-markdown' ), __( 'Add a humorous data-llm-hint attribute on the alternate link tag.', 'llm-markdown' ) );
+		$this->add_checkbox_field( 'enabled', __( 'Enable Markdown output', 'llm-markdown-output' ), __( 'Allow public singular content to be served as Markdown.', 'llm-markdown-output' ) );
+		$this->add_checkbox_field( 'accept_header', __( 'Accept: text/markdown support', 'llm-markdown-output' ), __( 'Serve Markdown when clients send Accept: text/markdown.', 'llm-markdown-output' ) );
+		$this->add_checkbox_field( 'alternate_link', __( 'Alternate link in &lt;head&gt;', 'llm-markdown-output' ), __( 'Add a &lt;link rel="alternate" type="text/markdown"&gt; discovery tag.', 'llm-markdown-output' ) );
+		$this->add_checkbox_field( 'data_hint', __( 'data-llm-hint attribute', 'llm-markdown-output' ), __( 'Add a humorous data-llm-hint attribute on the alternate link tag.', 'llm-markdown-output' ) );
 
 		add_settings_field(
 			'data_hint_text',
-			__( 'Custom data-llm-hint text', 'llm-markdown' ),
+			__( 'Custom data-llm-hint text', 'llm-markdown-output' ),
 			array( $this, 'render_text_field' ),
 			self::OPTION_GROUP,
 			'llm_markdown_output_general',
 			array(
 				'key'         => 'data_hint_text',
-				'description' => __( 'Text shown in the data-llm-hint attribute on the alternate link.', 'llm-markdown' ),
+				'description' => __( 'Text shown in the data-llm-hint attribute on the alternate link.', 'llm-markdown-output' ),
 			)
 		);
 
 		add_settings_section(
 			'llm_markdown_output_content',
-			__( 'Content', 'llm-markdown' ),
+			__( 'Content', 'llm-markdown-output' ),
 			array( $this, 'render_content_section' ),
 			self::OPTION_GROUP
 		);
 
-		$this->add_checkbox_field( 'include_metadata', __( 'Include metadata section', 'llm-markdown' ), __( 'Append a ## Metadata section to Markdown output.', 'llm-markdown' ), 'llm_markdown_output_content' );
-		$this->add_checkbox_field( 'include_excerpt', __( 'Include excerpt', 'llm-markdown' ), __( 'Include a ## Excerpt section when available.', 'llm-markdown' ), 'llm_markdown_output_content' );
-		$this->add_checkbox_field( 'include_author', __( 'Include author', 'llm-markdown' ), __( 'Include author name in metadata.', 'llm-markdown' ), 'llm_markdown_output_content' );
-		$this->add_checkbox_field( 'include_taxonomies', __( 'Include taxonomy terms', 'llm-markdown' ), __( 'Include categories and tags in metadata.', 'llm-markdown' ), 'llm_markdown_output_content' );
+		$this->add_checkbox_field( 'include_metadata', __( 'Include metadata section', 'llm-markdown-output' ), __( 'Append a ## Metadata section to Markdown output.', 'llm-markdown-output' ), 'llm_markdown_output_content' );
+		$this->add_checkbox_field( 'include_excerpt', __( 'Include excerpt', 'llm-markdown-output' ), __( 'Include a ## Excerpt section when available.', 'llm-markdown-output' ), 'llm_markdown_output_content' );
+		$this->add_checkbox_field( 'include_author', __( 'Include author', 'llm-markdown-output' ), __( 'Include author name in metadata.', 'llm-markdown-output' ), 'llm_markdown_output_content' );
+		$this->add_checkbox_field( 'include_taxonomies', __( 'Include taxonomy terms', 'llm-markdown-output' ), __( 'Include categories and tags in metadata.', 'llm-markdown-output' ), 'llm_markdown_output_content' );
 
 		add_settings_field(
 			'post_types',
-			__( 'Enabled post types', 'llm-markdown' ),
+			__( 'Enabled post types', 'llm-markdown-output' ),
 			array( $this, 'render_post_types_field' ),
 			self::OPTION_GROUP,
 			'llm_markdown_output_content',
 			array(
-				'description' => __( 'Select which public post types may expose Markdown output.', 'llm-markdown' ),
+				'description' => __( 'Select which public post types may expose Markdown output.', 'llm-markdown-output' ),
 			)
 		);
 	}
@@ -105,8 +105,8 @@ class LLM_Markdown_Output_Settings {
 	 */
 	public function register_menu(): void {
 		add_options_page(
-			__( 'llm-markdown', 'llm-markdown' ),
-			__( 'llm-markdown', 'llm-markdown' ),
+			__( 'LLM Markdown Output', 'llm-markdown-output' ),
+			__( 'LLM Markdown Output', 'llm-markdown-output' ),
 			'manage_options',
 			self::OPTION_GROUP,
 			array( $this, 'render_settings_page' )
@@ -127,7 +127,7 @@ class LLM_Markdown_Output_Settings {
 			sprintf(
 				'<a href="%s">%s</a>',
 				esc_url( $url ),
-				esc_html__( 'Settings', 'llm-markdown' )
+				esc_html__( 'Settings', 'llm-markdown-output' )
 			)
 		);
 
@@ -159,14 +159,14 @@ class LLM_Markdown_Output_Settings {
 	 * General section description.
 	 */
 	public function render_general_section(): void {
-		echo '<p>' . esc_html__( 'Configure how Markdown output is discovered and served.', 'llm-markdown' ) . '</p>';
+		echo '<p>' . esc_html__( 'Configure how Markdown output is discovered and served.', 'llm-markdown-output' ) . '</p>';
 	}
 
 	/**
 	 * Content section description.
 	 */
 	public function render_content_section(): void {
-		echo '<p>' . esc_html__( 'Choose which content is included in Markdown documents.', 'llm-markdown' ) . '</p>';
+		echo '<p>' . esc_html__( 'Choose which content is included in Markdown documents.', 'llm-markdown-output' ) . '</p>';
 	}
 
 	/**

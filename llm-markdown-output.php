@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       llm-markdown
+ * Plugin Name:       LLM Markdown Output
  * Plugin URI:        https://void.dk
  * Description:       Exposes clean Markdown versions of public singular content for LLMs and agents.
  * Version:           1.0.0
@@ -10,7 +10,7 @@
  * Author URI:        https://void.dk
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       llm-markdown
+ * Text Domain:       llm-markdown-output
  *
  * @package LLM_Markdown_Output
  */

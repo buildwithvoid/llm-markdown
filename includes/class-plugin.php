@@ -157,7 +157,7 @@ class LLM_Markdown_Output_Plugin {
 
 		if ( $this->settings->is_alternate_link_enabled() ) {
 			$alternate_url = $this->get_markdown_url( $post );
-			$title         = __( 'LLM-friendly render of this document in the Markdown format', 'llm-markdown' );
+			$title         = __( 'LLM-friendly render of this document in the Markdown format', 'llm-markdown-output' );
 
 			if ( $this->settings->is_data_hint_enabled() ) {
 				printf(

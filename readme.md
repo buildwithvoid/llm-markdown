@@ -4,8 +4,10 @@ A small WordPress plugin that gives public posts, pages, and custom post types a
 
 Built by [VOID Technology ApS](https://void.dk).
 
-**Requires:** WordPress 6.0+, PHP 8.1+  
+**Requires:** WordPress 6.0+, PHP 7.4+  
 **License:** GPL-2.0-or-later
+
+For WordPress.org listing metadata, see `readme.txt`.
 
 ---
 
